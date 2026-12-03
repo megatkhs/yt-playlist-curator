@@ -69,6 +69,14 @@ describe("YouTubeClient", () => {
       snippet: { title: "本日のおすすめ曲まとめ 2026.12", description: "" },
       status: { privacyStatus: "public" },
     });
+    const addCallBody = JSON.parse(String(fetchFn.mock.calls[2]?.[1]?.body));
+    expect(addCallBody).toEqual({
+      snippet: {
+        playlistId: "PL-new",
+        position: 0,
+        resourceId: { kind: "youtube#video", videoId: "dQw4w9WgXcQ" },
+      },
+    });
   });
 
   it("checks whether a video already exists in a playlist", async () => {

@@ -205,6 +205,7 @@ export class YouTubeClient implements YouTubePlaylistApi {
       body: JSON.stringify({
         snippet: {
           playlistId,
+          position: 0,
           resourceId: {
             kind: "youtube#video",
             videoId,

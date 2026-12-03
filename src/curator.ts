@@ -117,7 +117,8 @@ export async function curateFromRelayPayload(
   let addedToAllCount = 0;
   let addedToMonthlyCount = 0;
 
-  for (const videoId of videoIds) {
+  // Insert in reverse order because each video is added at position 0 (top of the playlist).
+  for (const videoId of [...videoIds].reverse()) {
     if (await addVideoIfNeeded(youtube, allPlaylist.id, videoId, createdAllPlaylist)) {
       addedToAllCount++;
     }

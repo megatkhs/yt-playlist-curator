@@ -217,4 +217,32 @@ describe("curateFromRelayPayload", () => {
       expect(outcome.response).toEqual({ reaction: "✅" });
     }
   });
+
+  it("inserts multi-URL messages in reverse order so the first URL ends up at the top", async () => {
+    const yt = makeFakeYouTube({
+      listMyPlaylists: vi.fn().mockResolvedValue([
+        { id: "PLHEbFjNzOVCc-OrDBV7OMv9gbqDFZaPmj", title: "すべて" },
+        { id: "PL-existing", title: "本日のおすすめ曲まとめ 2026.12" },
+      ]),
+    });
+
+    await curateFromRelayPayload(
+      makePayload("1曲目 https://youtu.be/11111111111 2曲目 https://youtu.be/22222222222"),
+      yt,
+      defaultSettings
+    );
+
+    expect(yt.addVideoToPlaylist).toHaveBeenNthCalledWith(
+      1,
+      "PLHEbFjNzOVCc-OrDBV7OMv9gbqDFZaPmj",
+      "22222222222"
+    );
+    expect(yt.addVideoToPlaylist).toHaveBeenNthCalledWith(2, "PL-existing", "22222222222");
+    expect(yt.addVideoToPlaylist).toHaveBeenNthCalledWith(
+      3,
+      "PLHEbFjNzOVCc-OrDBV7OMv9gbqDFZaPmj",
+      "11111111111"
+    );
+    expect(yt.addVideoToPlaylist).toHaveBeenNthCalledWith(4, "PL-existing", "11111111111");
+  });
 });
