@@ -5,6 +5,7 @@ export default defineConfig(({ mode }) => ({
     name: "yt-playlist-curator",
     compatibilityDate: "2026-12-01",
     entrypoint: "./src/index.ts",
+    domains: ["yt-playlist-curator.megatkhs.com"],
     observability: {
       enabled: true,
     },
@@ -13,7 +14,7 @@ export default defineConfig(({ mode }) => ({
       OIDC_AUDIENCE: bindings.text("https://yt-playlist-curator.megatkhs.com"),
       // Allowed GCE service account email embedded in the Google OIDC token
       ALLOWED_SERVICE_ACCOUNT_EMAIL: bindings.text(
-        "discord-relay@your-gcp-project.iam.gserviceaccount.com"
+        "discord-relay@megatkhs-discord-relay.iam.gserviceaccount.com"
       ),
       // Optional fixed ID for the all-time ("すべて") playlist. If empty or not owned by the
       // authenticated YouTube account, falls back to finding/creating ALL_PLAYLIST_TITLE.
