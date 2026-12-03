@@ -1,0 +1,6 @@
+# Local secrets for `cf dev` (copy to .dev.vars; do NOT commit .dev.vars)
+# In production, set these via `pnpm exec cf workers secrets update <KEY>`.
+# Note: `cf dev` automatically sets SKIP_AUTH=true via `cloudflare.config.ts`.
+YOUTUBE_CLIENT_ID=
+YOUTUBE_CLIENT_SECRET=
+YOUTUBE_REFRESH_TOKEN=
